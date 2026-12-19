@@ -12,12 +12,12 @@ Conventions for human contributors and AI agents working on this repository.
 
 ## Commands
 
-Primary toolchain is Bun 1.4.4. npm remains supported for consumers that install with `npm ci`.
+Primary toolchain is Bun 1.5.0. npm remains supported for consumers that install with `npm ci`.
 
 - `bun install` — install dependencies (creates/uses `bun.lock`).
 - `npm ci` — consumer install from `package-lock.json`.
 - `bun run test` / `npm test` — run vitest once.
-- `bun run typecheck` — strict TypeScript check (`tsgo`).
+- `bun run typecheck` — strict TypeScript check (`tsc`).
 - `bun run check` — type check + biome.
 - `pi -e ./src/index.ts` — load the extension into a local pi session for manual smoke testing.
 

@@ -4,7 +4,12 @@
 
 ### Changed
 
-- CI and the development docs use Bun 1.4.4 (was 1.4.2).
+- Move CI and development from Bun 1.4.2 through 1.4.4 to 1.5.0. Use built-in
+  lint and format commands with regression fixtures for the migrated rules.
+- Replace preview `tsgo` with TypeScript 7.1.2 `tsc`. Both lockfiles pin
+  `@earendil-works/pi-coding-agent` 1.10.0, `@types/node` 26.6.12 and Vitest 5.1.2
+  for development. The host peer range and Node minimum are unchanged.
+- Restrict the npm tarball to runtime source and release documentation.
 
 ## 0.1.2 - 2026-09-24
 

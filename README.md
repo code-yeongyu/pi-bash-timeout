@@ -40,8 +40,12 @@ After installation, restart pi or run `/reload` inside an interactive session.
 
 ## Development
 
+CI uses Bun 1.5.0 with Node 22 (at least 22.19.0) and 24. `bun run check` runs TypeScript 7.1.2,
+Bun's built-in type-aware lint and formatting checks, and rule regression fixtures.
+Use `bun run lint:fix` to apply fixes or `bun run lint:parity` to run only the fixtures.
+
 ```bash
-bun install
+bun install --frozen-lockfile
 bun run test
 bun run typecheck
 bun run check

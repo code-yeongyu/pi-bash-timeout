@@ -7,18 +7,18 @@ Conventions for human contributors and AI agents working on this repository.
 - Terse technical prose. No emojis in commits, issues, PR comments, or code.
 - TypeScript strict mode. No `any`, no `unknown` casts where avoidable, no `@ts-ignore`, no `@ts-expect-error`, no enums.
 - ESM modules with `.js` suffix in import paths (Node16 resolution).
-- Tabs for indentation. Double quotes for strings (matches biome config).
+- Tabs for indentation. Double quotes for strings (matches Bun lint/fmt config).
 - Tests use vitest with `#given .. #when .. #then` description style or plain `// given / // when / // then` body comments.
 
 ## Commands
 
-Primary toolchain is Bun 1.4.4. npm remains supported for consumers that install with `npm ci`.
+Primary toolchain is Bun 1.5.0. npm remains supported for consumers that install with `npm ci`.
 
 - `bun install` — install dependencies (creates/uses `bun.lock`).
 - `npm ci` — consumer install from `package-lock.json`.
 - `bun run test` / `npm test` — run vitest once.
-- `bun run typecheck` — strict TypeScript check (`tsgo`).
-- `bun run check` — type check + biome.
+- `bun run typecheck` — strict TypeScript check (`tsc`).
+- `bun run check` — type check + Bun lint/fmt.
 - `pi -e ./src/index.ts` — load the extension into a local pi session for manual smoke testing.
 
 ## Constraints

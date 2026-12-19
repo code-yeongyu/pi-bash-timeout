@@ -1,7 +1,7 @@
 {
 	"name": "pi-bash-timeout",
 	"version": "0.1.2",
-	"description": "Bash timeout policy extension for the pi coding agent. Injects default/capped bash timeouts and appends timeout guidance to the system prompt.",
+	"description": "Bash timeout policy extension for the pi coding agent. Injects a default timeout, preserves explicit positive values and appends timeout guidance to the system prompt.",
 	"type": "module",
 	"license": "MIT",
 	"homepage": "https://github.com/code-yeongyu/pi-bash-timeout",
@@ -19,6 +19,14 @@
 		"timeout",
 		"typescript"
 	],
+	"files": [
+		"src/index.ts",
+		"src/timeout.ts",
+		"README.md",
+		"LICENSE",
+		"NOTICE",
+		"CHANGELOG.md"
+	],
 	"pi": {
 		"extensions": [
 			"./src/index.ts"
@@ -28,9 +36,10 @@
 		"test": "vitest --run",
 		"test:watch": "vitest",
 		"typecheck": "tsc --noEmit",
-		"lint": "bun lint --no-script --deny-warnings src test && bun fmt --no-script --check src test",
-		"lint:fix": "bun lint --no-script --fix src test && bun fmt --no-script src test",
-		"check": "tsc --noEmit && bun run lint"
+		"lint": "bun lint --no-script --type-aware --deny-warnings \"{src,test}/**/*.ts\" \"scripts/**/*.mjs\" && bun fmt --no-script --check \"{src,test}/**/*.ts\" \"scripts/**/*.mjs\"",
+		"lint:fix": "bun lint --no-script --type-aware --deny-warnings --fix \"{src,test}/**/*.ts\" \"scripts/**/*.mjs\" && bun fmt --no-script \"{src,test}/**/*.ts\" \"scripts/**/*.mjs\"",
+		"lint:parity": "bun scripts/verify-lint-parity.mjs",
+		"check": "tsc --noEmit && bun run lint && bun run lint:parity"
 	},
 	"peerDependencies": {
 		"@earendil-works/pi-coding-agent": "*"

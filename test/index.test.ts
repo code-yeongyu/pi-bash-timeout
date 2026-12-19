@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import bashTimeoutExtension, { type BashToolInputLike } from "../src/index.js";
 
-type Handler = (event: unknown) => Promise<unknown> | unknown;
+type Handler = (event: unknown) => unknown;
 
 type ApiMock = {
 	on(event: string, handler: Handler): void;

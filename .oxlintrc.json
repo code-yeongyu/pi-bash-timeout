@@ -2,15 +2,59 @@
 	"plugins": [
 		"typescript",
 		"unicorn",
-		"oxc"
+		"oxc",
+		"vitest"
 	],
 	"categories": {
 		"correctness": "error"
 	},
 	"rules": {
+		"array-callback-return": "error",
+		"default-case-last": "error",
+		"eqeqeq": ["error", "always", { "null": "ignore" }],
+		"no-cond-assign": ["error", "always"],
+		"no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
+		"no-empty": "error",
+		"no-fallthrough": "error",
+		"no-label-var": "error",
+		"no-lone-blocks": "error",
+		"no-prototype-builtins": "error",
+		"no-regex-spaces": "error",
+		"no-restricted-globals": ["error", "isFinite", "isNaN"],
+		"no-restricted-syntax": [
+			"error",
+			"TSEnumDeclaration",
+			{
+				"selector": "BinaryExpression[operator='instanceof'][right.name='Array']",
+				"message": "Use Array.isArray() instead of instanceof Array."
+			}
+		],
+		"no-self-compare": "error",
+		"no-sequences": ["error", { "allowInParentheses": false }],
+		"no-template-curly-in-string": "error",
+		"no-undef-init": "error",
+		"no-var": "error",
 		"prefer-const": "error",
+		"oxc/no-accumulating-spread": "error",
+		"typescript/ban-ts-comment": ["error", { "ts-expect-error": true }],
+		"typescript/consistent-type-exports": "error",
+		"typescript/consistent-type-imports": "error",
+		"typescript/no-empty-object-type": ["error", { "allowInterfaces": "always" }],
 		"typescript/no-explicit-any": "error",
 		"typescript/no-non-null-assertion": "error",
-		"typescript/consistent-type-imports": "error"
+		"typescript/no-redeclare": "error",
+		"typescript/no-unnecessary-type-constraint": "error",
+		"typescript/no-unsafe-function-type": "error",
+		"typescript/no-useless-constructor": "error",
+		"unicorn/no-array-for-each": "error",
+		"unicorn/no-static-only-class": "error",
+		"vitest/no-disabled-tests": "error",
+		"vitest/no-duplicate-hooks": "error",
+		"vitest/no-focused-tests": "error",
+		"vitest/no-standalone-expect": "error",
+		"dot-notation": "off",
+		"no-control-regex": "off",
+		"typescript/no-empty-interface": "off",
+		"unicorn/prefer-node-protocol": "off"
 	}
 }

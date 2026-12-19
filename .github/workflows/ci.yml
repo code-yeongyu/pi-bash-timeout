@@ -41,7 +41,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Check (tsc + biome)
+      - name: Check (tsc + Bun lint/fmt)
         run: bun run check
 
       - name: Unit tests
